@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a reproducible reference-system defect.
+title: "bug: "
+body:
+  - type: textarea
+    attributes:
+      label: Business scenario
+      description: Describe the input, expected outcome, and actual outcome.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Reproduction
+      description: Include a minimal reproduction without secrets or private data.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Validation environment
+      description: Include version, operating system, and validation commands.
+    validations:
+      required: true

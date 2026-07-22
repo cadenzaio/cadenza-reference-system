@@ -1,0 +1,24 @@
+flowchart TB
+  domain["Domain types and authored order behavior"]
+  system["Cadenza graph assembly and public system facade"]
+  providers["Deterministic boundary providers"]
+  authority["Deployment authority descriptor"]
+  artifact["Canonical distributed pricing artifact"]
+  tests["Business, specialized and artifact proofs"]
+
+  domain --> system
+  providers --> system
+  authority -.->|separate from business logic| system
+  domain --> artifact
+  authority ==> artifact
+  system --> tests
+  artifact --> tests
+
+  classDef business fill:#ffe4dc,stroke:#9a4d38,color:#172026;
+  classDef external fill:#f0f2f4,stroke:#5d6872,color:#172026;
+  classDef authorityRole fill:#fff2cc,stroke:#8a6d1d,color:#172026;
+  classDef evidenceRole fill:#dff5f2,stroke:#26756b,color:#172026;
+  class domain,system business;
+  class providers external;
+  class authority,artifact authorityRole;
+  class tests evidenceRole;

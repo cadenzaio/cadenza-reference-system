@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  reference-system:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: cadenza-reference-system
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cadenzaio/cadenza
+          ref: v4.0.0-rc.1
+          path: cadenza
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24.18.0
+          cache: yarn
+          cache-dependency-path: cadenza/yarn.lock
+      - run: yarn install --frozen-lockfile --ignore-scripts
+        working-directory: cadenza
+      - run: npm run validate:release -- ../cadenza
+        working-directory: cadenza-reference-system

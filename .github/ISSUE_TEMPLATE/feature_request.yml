@@ -1,0 +1,22 @@
+name: Proof improvement
+description: Propose a bounded improvement to the reference proof.
+title: "proposal: "
+body:
+  - type: textarea
+    attributes:
+      label: Purpose
+      description: What real business or release-proof gap does this address?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Boundary
+      description: Explain why this belongs in the reference consumer rather than a framework authority repository.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Acceptance evidence
+      description: What observable business outcome proves completion?
+    validations:
+      required: true
