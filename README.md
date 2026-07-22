@@ -33,12 +33,17 @@ npm test
 npm run build
 ```
 
-The distributed artifact is reproducible from explicit core and adapter-lock
-digests:
+The distributed artifact is reproducible from the installed core runtime
+module and the pinned adapter lock digest:
 
 ```bash
 npm run build:distributed-artifact
 ```
+
+Its `core_artifact_digest` binds the executable
+`@cadenza.io/core/dist/index.mjs` bytes loaded by Chamber. The npm tarball has
+its own package-provenance digest in the distributed release manifest; the two
+digests are intentionally not interchangeable.
 
 The complete release-consumer proof is:
 

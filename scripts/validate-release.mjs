@@ -38,18 +38,39 @@ try {
     resolve(repositoryRoot, "artifacts/distributed-order-pricing-v1.json"),
   );
   run("npm", ["install", "--ignore-scripts"], consumerRoot);
+  const coreModuleDigest = digest(
+    resolve(
+      consumerRoot,
+      "node_modules/@cadenza.io/core/dist/index.mjs",
+    ),
+  );
+  const corePackageDigest = digest(tarball);
+  if (coreModuleDigest === corePackageDigest) {
+    throw new Error("core runtime module and package provenance digests collided");
+  }
   run("npm", ["run", "typecheck"], consumerRoot);
   run("npm", ["test"], consumerRoot);
   run("npm", ["run", "build"], consumerRoot);
   run("npm", ["run", "build:distributed-artifact"], consumerRoot);
-  const actualArtifact = digest(
-    resolve(consumerRoot, "artifacts/distributed-order-pricing-v1.json"),
+  const generatedArtifactPath = resolve(
+    consumerRoot,
+    "artifacts/distributed-order-pricing-v1.json",
   );
+  const actualArtifact = digest(generatedArtifactPath);
   if (actualArtifact !== expectedArtifact) {
     throw new Error("distributed reference artifact is not reproducible");
   }
+  const generatedArtifact = JSON.parse(
+    readFileSync(generatedArtifactPath, "utf8"),
+  );
+  if (generatedArtifact.core_artifact_digest !== `sha256:${coreModuleDigest}`) {
+    throw new Error("distributed reference artifact is not bound to the runtime core module");
+  }
+  if (generatedArtifact.core_artifact_digest === `sha256:${corePackageDigest}`) {
+    throw new Error("distributed reference artifact is incorrectly bound to the npm package");
+  }
   process.stdout.write(
-    `Reference release validation passed with core package ${basename(tarball)}.\n`,
+    `Reference release validation passed with core package ${basename(tarball)} and runtime module sha256:${coreModuleDigest}.\n`,
   );
 } finally {
   rmSync(temporaryRoot, { recursive: true, force: true });

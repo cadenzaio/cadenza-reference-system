@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -13,7 +13,11 @@ const dependencyLockDigest =
   "sha256:1b07ea4b66608848bb9da39adac853c3b6b51ff6ea8b75e6427c12772a25b94a";
 const coreArtifactDigest =
   process.argv[4] ??
-  "sha256:5cf06ac31f859e64c2fb85a4faf22dda75d50b8b5a49d8f2883a7b714e0207dc";
+  sha256(
+    await readFile(
+      resolve(repository, "node_modules/@cadenza.io/core/dist/index.mjs"),
+    ),
+  );
 
 for (const [label, digest] of [
   ["dependency lock", dependencyLockDigest],
