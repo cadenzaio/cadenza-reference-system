@@ -28,7 +28,13 @@ try {
   });
 
   run("npm", ["pack", "--pack-destination", packageRoot], coreRoot);
-  const tarball = resolve(packageRoot, "cadenza.io-core-4.0.0-rc.1.tgz");
+  const corePackage = JSON.parse(
+    readFileSync(resolve(coreRoot, "package.json"), "utf8"),
+  );
+  const tarball = resolve(
+    packageRoot,
+    `cadenza.io-core-${corePackage.version}.tgz`,
+  );
   const packageJsonPath = resolve(consumerRoot, "package.json");
   const packageJson = JSON.parse(readFileSync(packageJsonPath, "utf8"));
   packageJson.dependencies["@cadenza.io/core"] = `file:${tarball}`;
