@@ -79,5 +79,5 @@ provider and stateful branch crossed every runtime boundary in one run.
 
 ## Release Status
 
-`0.1.0-rc.1` is a proof-consumer release candidate with no production support
+`0.1.0-rc.2` is a proof-consumer release candidate with no production support
 SLA. It owns no framework contract and is not a deployment installer.

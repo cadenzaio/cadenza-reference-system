@@ -1,6 +1,6 @@
 {
   "name": "@cadenza.io/reference-system",
-  "version": "0.1.0-rc.1",
+  "version": "0.1.0-rc.2",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -15,7 +15,7 @@
     "validate:release": "node scripts/validate-release.mjs"
   },
   "dependencies": {
-    "@cadenza.io/core": "4.0.0-rc.1"
+    "@cadenza.io/core": "4.0.0-rc.2"
   },
   "devDependencies": {
     "@types/node": "24.10.1",
